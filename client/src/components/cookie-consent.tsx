@@ -36,7 +36,7 @@ export function CookieConsent() {
     saveConsent(allowPreferences);
     setOpen(false);
     // The banner (and its focused action) unmounts once a choice is made.
-    window.requestAnimationFrame(() => settingsTrigger.current?.focus());
+    window.requestAnimationFrame(() => settingsTrigger.current?.focus({ preventScroll: true }));
   }
 
   return (
@@ -53,10 +53,10 @@ export function CookieConsent() {
         <DialogContent
           className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-xl"
           onCloseAutoFocus={(event) => {
-            if (dialogOpener.current instanceof HTMLElement && dialogOpener.current.isConnected) {
-              event.preventDefault();
-              dialogOpener.current.focus();
-            }
+            event.preventDefault();
+            const target = dialogOpener.current instanceof HTMLElement && dialogOpener.current.isConnected
+              ? dialogOpener.current : settingsTrigger.current;
+            target?.focus({ preventScroll: true });
           }}
         >
           <DialogHeader>
