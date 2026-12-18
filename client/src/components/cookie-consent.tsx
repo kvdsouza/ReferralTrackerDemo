@@ -26,7 +26,6 @@ export function CookieConsent() {
 
   function changeOpen(next: boolean) {
     if (next) {
-      dialogOpener.current = document.activeElement;
       setPreferences(consent?.preferences ?? false);
     }
     setOpen(next);
@@ -44,7 +43,8 @@ export function CookieConsent() {
       <Dialog open={open} onOpenChange={changeOpen}>
         <footer className="border-t bg-background px-6 py-4 text-center text-sm text-muted-foreground">
           <DialogTrigger asChild>
-            <button ref={settingsTrigger} type="button" className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <button ref={settingsTrigger} type="button" onClick={(event) => { dialogOpener.current = event.currentTarget; }}
+              className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               Cookie settings
             </button>
           </DialogTrigger>
@@ -117,7 +117,10 @@ export function CookieConsent() {
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
-                <Button variant="outline" onClick={() => changeOpen(true)}>Customise</Button>
+                <Button variant="outline" onClick={(event) => {
+                  dialogOpener.current = event.currentTarget;
+                  changeOpen(true);
+                }}>Customise</Button>
                 <Button variant="outline" onClick={() => choose(false)}>Reject optional</Button>
                 <Button variant="outline" onClick={() => choose(true)}>Accept all</Button>
               </div>
