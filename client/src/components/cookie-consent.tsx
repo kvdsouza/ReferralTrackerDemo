@@ -14,6 +14,7 @@ export function CookieConsent() {
   const [preferences, setPreferences] = useState(false);
   const [bannerHeight, setBannerHeight] = useState(0);
   const banner = useRef<HTMLElement>(null);
+  const dialogOpener = useRef<Element | null>(null);
 
   useEffect(() => {
     if (!banner.current) return;
@@ -23,7 +24,10 @@ export function CookieConsent() {
   }, [consent]);
 
   function changeOpen(next: boolean) {
-    if (next) setPreferences(consent?.preferences ?? false);
+    if (next) {
+      dialogOpener.current = document.activeElement;
+      setPreferences(consent?.preferences ?? false);
+    }
     setOpen(next);
   }
 
@@ -43,7 +47,15 @@ export function CookieConsent() {
           </DialogTrigger>
           <p role="status" className="mt-2" aria-live="polite">{storageNotice}</p>
         </footer>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-xl">
+        <DialogContent
+          className="max-h-[90dvh] w-[calc(100%-2rem)] overflow-y-auto sm:max-w-xl"
+          onCloseAutoFocus={(event) => {
+            if (dialogOpener.current instanceof HTMLElement && dialogOpener.current.isConnected) {
+              event.preventDefault();
+              dialogOpener.current.focus();
+            }
+          }}
+        >
           <DialogHeader>
             <DialogTitle>Cookie preferences</DialogTitle>
             <DialogDescription>
