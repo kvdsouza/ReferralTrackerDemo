@@ -7,6 +7,8 @@ import AuthPage from "@/pages/auth-page";
 import HomePage from "@/pages/home-page";
 import { AuthProvider } from "@/hooks/use-auth";
 import { ProtectedRoute } from "./lib/protected-route";
+import { CookieConsentProvider } from "@/hooks/use-cookie-consent";
+import { CookieConsent } from "@/components/cookie-consent";
 
 function Router() {
   return (
@@ -21,10 +23,13 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <Router />
-        <Toaster />
-      </AuthProvider>
+      <CookieConsentProvider>
+        <AuthProvider>
+          <Router />
+          <CookieConsent />
+          <Toaster />
+        </AuthProvider>
+      </CookieConsentProvider>
     </QueryClientProvider>
   );
 }
