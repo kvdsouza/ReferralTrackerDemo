@@ -15,6 +15,7 @@ export function CookieConsent() {
   const [bannerHeight, setBannerHeight] = useState(0);
   const banner = useRef<HTMLElement>(null);
   const dialogOpener = useRef<Element | null>(null);
+  const settingsTrigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!banner.current) return;
@@ -34,6 +35,8 @@ export function CookieConsent() {
   function choose(allowPreferences: boolean) {
     saveConsent(allowPreferences);
     setOpen(false);
+    // The banner (and its focused action) unmounts once a choice is made.
+    window.requestAnimationFrame(() => settingsTrigger.current?.focus());
   }
 
   return (
@@ -41,7 +44,7 @@ export function CookieConsent() {
       <Dialog open={open} onOpenChange={changeOpen}>
         <footer className="border-t bg-background px-6 py-4 text-center text-sm text-muted-foreground">
           <DialogTrigger asChild>
-            <button type="button" className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <button ref={settingsTrigger} type="button" className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               Cookie settings
             </button>
           </DialogTrigger>
